@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wesley MC — Facilities Roster</title>
+<style>
+:root {
+  --bg:#f5f4f0;--surface:#fff;--surface2:#f0efe9;--border:#e2e0d8;--border2:#ccc9c0;
+  --text:#1a1917;--text2:#6b6a64;--text3:#a8a69f;
+  --accent:#2d5a3d;--accent-h:#234a31;--accent-lt:#eaf2ec;--accent-md:#b8d8c0;
+  --red:#b03030;--red-lt:#fdf0f0;--red-md:#f0c0c0;
+  --blue:#2a5ca8;--blue-lt:#edf2fc;--blue-md:#b8ccf0;
+  --amber:#996b1a;--amber-lt:#fdf8ee;--amber-md:#e8d090;
+  --purple:#5a3a8a;--purple-lt:#f3eefc;--purple-md:#c8b8e8;
+  --teal:#1a7a6e;--teal-lt:#eaf7f5;--teal-md:#a8ddd8;
+  --gray:#5a5850;--gray-lt:#f5f4f0;
+  --r:8px;--rlg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
+.hidden{display:none!important;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* LOGIN */
+#s-login{align-items:center;justify-content:center;background:var(--bg);}
+.login-wrap{width:390px;max-width:95vw;}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+.login-icon{width:44px;height:44px;background:var(--accent);border-radius:11px;display:flex;align-items:center;justify-content:center;}
+.login-icon svg{width:22px;height:22px;fill:#fff;}
+.login-brand-text h1{font-size:17px;font-weight:700;}
+.login-brand-text p{font-size:12px;color:var(--text2);}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:28px;}
+.tab-row{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:22px;}
+.tab-btn{flex:1;padding:9px;background:none;border:none;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);transition:all .15s;}
+.tab-btn.on{background:var(--accent);color:#fff;}
+label.lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text2);margin-bottom:5px;}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:var(--r);font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);outline:none;transition:border-color .15s;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,90,61,.08);}
+textarea{resize:vertical;min-height:60px;}
+.field{margin-bottom:14px;}
+.err{color:var(--red);font-size:12px;margin-top:6px;min-height:16px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:var(--r);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .15s;}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-primary:hover{background:var(--accent-h);}
+.btn-full{width:100%;}
+.btn-ghost{background:none;border-color:var(--border);color:var(--text);}
+.btn-ghost:hover{background:var(--surface2);}
+.btn-red{background:var(--red-lt);color:var(--red);border-color:var(--red-md);}
+.btn-red:hover{background:var(--red-md);}
+.btn-amber{background:var(--amber-lt);color:var(--amber);border-color:var(--amber-md);}
+.btn-blue{background:var(--blue-lt);color:var(--blue);border-color:var(--blue-md);}
+.btn-green{background:var(--accent-lt);color:var(--accent);border-color:var(--accent-md);}
+.btn-sm{padding:5px 10px;font-size:12px;}
+.btn-xs{padding:3px 8px;font-size:11px;}
+
+/* APP SHELL */
+#s-app{background:var(--bg);}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:200;}
+.topbar-l{display:flex;align-items:center;gap:10px;}
+.tb-icon{width:30px;height:30px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.tb-icon svg{width:15px;height:15px;fill:#fff;}
+.topbar-title{font-size:15px;font-weight:600;}
+.topbar-r{display:flex;align-items:center;gap:10px;}
+.user-chip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--accent-lt);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--accent-md);}
+.nav-strip{display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:0 22px;overflow-x:auto;}
+.nav-tab{padding:10px 16px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-family:inherit;transition:all .15s;white-space:nowrap;}
+.nav-tab:hover{color:var(--text);}
+.nav-tab.on{color:var(--accent);border-bottom-color:var(--accent);}
+.main{flex:1;padding:24px 22px;max-width:1220px;width:100%;margin:0 auto;}
+.panel{display:none;}
+.panel.active{display:block;}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.section-head h2{font-size:17px;font-weight:700;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;}
+
+.month-nav{display:flex;align-items:center;gap:8px;}
+.month-nav button{width:28px;height:28px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.month-nav button:hover{background:var(--accent-lt);}
+.month-label{font-size:15px;font-weight:700;min-width:150px;text-align:center;color:var(--accent);}
+
+.week-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);margin-bottom:12px;overflow:hidden;}
+.week-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;user-select:none;transition:background .15s;}
+.week-header:hover{background:var(--surface2);}
+.week-header h3{font-size:13px;font-weight:600;}
+.week-header-r{display:flex;align-items:center;gap:8px;}
+.chevron{font-size:11px;color:var(--text3);transition:transform .2s;}
+.week-body{padding:18px;border-top:1px solid var(--border);display:none;}
+.week-body.open{display:block;}
+
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;border:1px solid transparent;}
+.badge-green{background:var(--accent-lt);color:var(--accent);border-color:var(--accent-md);}
+.badge-amber{background:var(--amber-lt);color:var(--amber);border-color:var(--amber-md);}
+.badge-red{background:var(--red-lt);color:var(--red);border-color:var(--red-md);}
+.badge-blue{background:var(--blue-lt);color:var(--blue);border-color:var(--blue-md);}
+.badge-gray{background:var(--gray-lt);color:var(--gray);border-color:var(--border);}
+.badge-teal{background:var(--teal-lt);color:var(--teal);border-color:var(--teal-md);}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+.inline-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.inline-row select,.inline-row input{flex:1;min-width:100px;}
+
+.status-bar{background:var(--accent-lt);border:1px solid var(--accent-md);border-radius:var(--r);padding:10px 16px;font-size:12px;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+
+/* ROSTER TABLE */
+.roster-wrap{overflow-x:auto;border-radius:var(--rlg);border:1px solid var(--border);background:var(--surface);}
+.rtable{width:100%;border-collapse:collapse;min-width:820px;}
+.rtable th{background:var(--surface2);font-size:11px;font-weight:600;padding:9px 10px;text-align:center;border-bottom:1px solid var(--border);color:var(--text2);letter-spacing:.04em;white-space:nowrap;border-right:1px solid var(--border);}
+.rtable th.name-col{text-align:left;width:120px;}
+.rtable th.wknd-col{background:#f8f6ee;}
+.rtable td{padding:5px 7px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);vertical-align:middle;text-align:center;min-width:108px;}
+.rtable td.name-cell{text-align:left;font-weight:600;font-size:12px;background:var(--surface2);white-space:nowrap;padding:7px 12px;border-right:1px solid var(--border2);}
+.rtable td.wknd{background:#fdfcf6;}
+.rtable tr:last-child td{border-bottom:none;}
+.rtable td:last-child,.rtable th:last-child{border-right:none;}
+
+/* Carpark rows */
+.rtable td.cp-cell{background:#f0f7f2;font-size:11px;font-weight:500;color:var(--accent);padding:5px 8px;}
+.rtable td.cp-label{background:#e4f0e8;text-align:left;padding:5px 12px;font-size:11px;font-weight:700;color:var(--accent);border-right:1px solid var(--border2);}
+
+/* Notes row */
+.rtable td.notes-label{background:#f8f6ee;text-align:left;padding:5px 12px;font-size:11px;font-weight:700;color:var(--amber);border-right:1px solid var(--border2);}
+.rtable td.notes-cell{background:#fdfcf4;padding:5px 7px;vertical-align:top;}
+
+/* SHIFT CELLS */
+.shift-cell{border-radius:6px;padding:4px 6px;font-size:11px;font-weight:600;line-height:1.4;min-height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+.sh-opening{background:#e8f5ec;color:#1a5c2e;border:1px solid #b8dfc4;}
+.sh-closing{background:var(--blue-lt);color:#1a3a7c;border:1px solid var(--blue-md);}
+.sh-custom{background:var(--purple-lt);color:var(--purple);border:1px solid var(--purple-md);}
+.sh-off{background:var(--gray-lt);color:var(--text3);border:1px solid var(--border);}
+.sh-offsb{background:var(--amber-lt);color:var(--amber);border:1px solid var(--amber-md);}
+.sh-closed{background:#f5f4f0;color:var(--text3);border:1px solid var(--border);font-style:italic;}
+.sh-leave{background:var(--red-lt);color:var(--red);border:1px solid var(--red-md);}
+.sh-wkdoff{background:var(--purple-lt);color:var(--purple);border:1px solid var(--purple-md);}
+.sh-time{font-size:10px;opacity:.75;font-weight:400;}
+.sh-leavetype{font-size:10px;color:var(--red);font-weight:700;}
+
+/* Carpark edit select */
+.cp-select{font-size:11px;padding:2px 4px;border-radius:4px;border:1px solid var(--border);background:var(--surface);width:100%;}
+
+/* PH TABLE */
+.ph-table{width:100%;border-collapse:collapse;}
+.ph-table th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--text2);padding:8px 12px;background:var(--surface2);border-bottom:1px solid var(--border);text-align:left;}
+.ph-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle;}
+.ph-table tr:last-child td{border-bottom:none;}
+.ph-table tr:hover td{background:var(--surface2);}
+.ph-year-head{background:var(--accent);color:#fff;padding:8px 14px;font-size:12px;font-weight:700;border-radius:var(--r) var(--r) 0 0;}
+
+.stbl{width:100%;border-collapse:collapse;}
+.stbl th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--text2);padding:8px 12px;background:var(--surface2);border-bottom:1px solid var(--border);text-align:left;}
+.stbl td{padding:9px 12px;border-bottom:1px solid var(--border);font-size:13px;}
+.stbl tr:last-child td{border-bottom:none;}
+.stbl input,.stbl select{padding:5px 8px;font-size:13px;}
+
+.alert{padding:11px 14px;border-radius:var(--r);font-size:13px;margin-bottom:14px;}
+.alert-warn{background:var(--amber-lt);color:#7a5000;border:1px solid var(--amber-md);}
+.alert-info{background:var(--blue-lt);color:#1a3a7a;border:1px solid var(--blue-md);}
+.alert-success{background:var(--accent-lt);color:var(--accent);border:1px solid var(--accent-md);}
+.alert-red{background:var(--red-lt);color:var(--red);border:1px solid var(--red-md);}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;display:flex;align-items:center;justify-content:center;}
+.modal{background:var(--surface);border-radius:var(--rlg);padding:26px;width:490px;max-width:95vw;border:1px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.12);}
+.modal h3{font-size:16px;font-weight:700;margin-bottom:16px;color:var(--accent);}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;}
+
+.conflict-item{background:var(--red-lt);border:1px solid var(--red-md);border-radius:var(--r);padding:8px 12px;font-size:12px;color:var(--red);margin-bottom:6px;}
+
+#toast{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.toast-item{padding:10px 16px;border-radius:var(--r);font-size:13px;font-weight:500;animation:slideIn .2s ease;max-width:300px;color:#fff;}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.week-divider{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--accent-md);}
+
+.empty-state{text-align:center;padding:60px 20px;color:var(--text3);}
+.empty-state .es-icon{width:54px;height:54px;background:var(--accent-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.empty-state .es-icon svg{width:24px;height:24px;fill:var(--accent);}
+.empty-state p{font-size:14px;color:var(--text2);}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);}
+.legend-lbl{font-size:11px;font-weight:600;color:var(--text2);align-self:center;}
+
+.event-tag-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px;background:var(--surface2);border-radius:var(--r);flex-wrap:wrap;}
+.day-chip{font-size:11px;cursor:pointer;padding:3px 8px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text2);transition:all .15s;user-select:none;display:inline-block;}
+.day-chip.on-red{background:var(--red-lt);color:var(--red);border-color:var(--red-md);}
+.day-chip.on-amber{background:var(--amber-lt);color:var(--amber);border-color:var(--amber-md);}
+.day-chip.on-teal{background:var(--teal-lt);color:var(--teal);border-color:var(--teal-md);}
+
+.constraint-note{display:inline-block;font-size:10px;padding:1px 5px;border-radius:10px;background:var(--amber-lt);color:var(--amber);border:1px solid var(--amber-md);margin-left:4px;cursor:help;}
+
+/* Notes tag in roster */
+.note-tag{display:inline-block;font-size:10px;padding:2px 6px;border-radius:4px;background:#fef9e8;color:#7a5000;border:1px solid #e8d090;margin:1px;white-space:nowrap;line-height:1.4;}
+.note-tag.ph{background:var(--red-lt);color:var(--red);border-color:var(--red-md);}
+.note-tag.ev-open{background:var(--teal-lt);color:var(--teal);border-color:var(--teal-md);}
+.note-tag.ev-closed{background:var(--amber-lt);color:var(--amber);border-color:var(--amber-md);}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen active">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="login-icon"><svg viewBox="0 0 24 24"><path d="M12 3L2 9v12h7v-7h6v7h7V9z"/></svg></div>
+      <div class="login-brand-text">
+        <h1>Wesley Methodist Church</h1>
+        <p>Facilities Roster System</p>
+      </div>
+    </div>
+    <div class="login-card">
+      <div class="tab-row">
+        <button class="tab-btn on" id="tab-admin">Admin</button>
+        <button class="tab-btn" id="tab-staff">Staff View</button>
+      </div>
+      <div id="admin-fields">
+        <div class="field"><label class="lbl">Admin Password</label>
+          <input type="password" id="admin-pw" placeholder="Enter admin password">
+        </div>
+      </div>
+      <div id="staff-fields" class="hidden">
+        <div class="field"><label class="lbl">Staff PIN</label>
+          <input type="password" id="staff-pin" placeholder="Enter shared staff PIN">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="login-btn">Sign In</button>
+      <div class="err" id="login-err"></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="s-app" class="screen">
+  <div class="topbar">
+    <div class="topbar-l">
+      <div class="tb-icon"><svg viewBox="0 0 24 24"><path d="M12 3L2 9v12h7v-7h6v7h7V9z"/></svg></div>
+      <span class="topbar-title">Wesley MC — Facilities Roster</span>
+    </div>
+    <div class="topbar-r">
+      <div class="user-chip">
+        <div class="avatar" id="user-avatar">M</div>
+        <span id="user-label">Martin (Admin)</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+  <div class="nav-strip">
+    <button class="nav-tab on" onclick="showPanel('roster')">Roster</button>
+    <button class="nav-tab" id="nav-setup" onclick="showPanel('setup')">Week Setup</button>
+    <button class="nav-tab" id="nav-ph" onclick="showPanel('ph')">Public Holidays</button>
+    <button class="nav-tab" id="nav-settings" onclick="showPanel('settings')">Settings</button>
+    <button class="nav-tab" id="nav-data" onclick="showPanel('data')">Data</button>
+  </div>
+  <div class="main">
+
+    <!-- ROSTER PANEL -->
+    <div id="panel-roster" class="panel active">
+      <div class="section-head">
+        <div class="month-nav">
+          <button onclick="changeMonth(-1)">&#8249;</button>
+          <div class="month-label" id="roster-month-label"></div>
+          <button onclick="changeMonth(1)">&#8250;</button>
+        </div>
+        <div class="btn-row" id="admin-roster-btns">
+          <button class="btn btn-amber" onclick="simulateRoster()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Simulate
+          </button>
+          <button class="btn btn-ghost" onclick="updateRoster()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0012 4C7.58 4 4 7.58 4 12s3.58 8 8 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg> Update
+          </button>
+          <button class="btn btn-primary" onclick="showEmailModal()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Email Staff
+          </button>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="roster-status-text">No roster generated yet. Configure weeks in Week Setup, then click Simulate.</span>
+        <span id="roster-last-gen" style="opacity:.7;font-size:11px;"></span>
+      </div>
+      <div id="conflicts-area"></div>
+      <div id="roster-area">
+        <div class="empty-state">
+          <div class="es-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg></div>
+          <p>Click <strong>Simulate</strong> to generate the roster for this month.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK SETUP PANEL -->
+    <div id="panel-setup" class="panel">
+      <div class="section-head">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <h2>Week Setup</h2>
+          <div class="month-nav">
+            <button onclick="changeMonth(-1)">&#8249;</button>
+            <div class="month-label" id="setup-month-label"></div>
+            <button onclick="changeMonth(1)">&#8250;</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveWeekSetup()">Save All Weeks</button>
+      </div>
+      <div class="alert alert-info">Public holidays are auto-populated from the <strong>Public Holidays</strong> tab. Add church events, staff leaves, weekend off and Martin's custom shifts below. Then <strong>Roster → Simulate</strong>.</div>
+      <div id="weeks-container"></div>
+    </div>
+
+    <!-- PUBLIC HOLIDAYS PANEL -->
+    <div id="panel-ph" class="panel">
+      <div class="section-head">
+        <h2>Public Holidays</h2>
+        <div class="btn-row">
+          <select id="ph-year-filter" onchange="renderPHPanel()" style="width:auto;padding:7px 12px;font-size:13px;">
+            <option value="2025">2025</option>
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+          </select>
+          <button class="btn btn-green" onclick="addPHRow()">+ Add Holiday</button>
+          <button class="btn btn-primary" onclick="savePH()">Save Holidays</button>
+        </div>
+      </div>
+      <div class="alert alert-info">Public holidays are automatically marked as <strong>Church Closed</strong> in the roster. They are auto-populated into Week Setup when you Simulate.</div>
+      <div class="week-block">
+        <div style="padding:0;">
+          <table class="ph-table" id="ph-table">
+            <thead><tr>
+              <th>Holiday Name</th>
+              <th>Date</th>
+              <th>Day</th>
+              <th style="width:80px;text-align:center;">Remove</th>
+            </tr></thead>
+            <tbody id="ph-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PANEL -->
+    <div id="panel-settings" class="panel">
+      <div class="section-head"><h2>Settings</h2><button class="btn btn-primary" onclick="saveSettings()">Save Settings</button></div>
+      <div class="grid2" style="margin-bottom:16px;">
+        <div class="week-block">
+          <div class="week-header" style="cursor:default;pointer-events:none;"><h3>Staff Members</h3></div>
+          <div style="padding:16px;border-top:1px solid var(--border);">
+            <table class="stbl" id="staff-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Constraint note</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <button class="btn btn-green btn-sm" style="margin-top:12px;" onclick="addStaffRow()">+ Add Staff Member</button>
+          </div>
+        </div>
+        <div class="week-block">
+          <div class="week-header" style="cursor:default;pointer-events:none;"><h3>Fixed Off Days</h3></div>
+          <div style="padding:16px;border-top:1px solid var(--border);">
+            <table class="stbl" id="offdays-table">
+              <thead><tr><th>Staff</th><th>OFF day</th><th>OFF (SB) day</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="week-block">
+          <div class="week-header" style="cursor:default;pointer-events:none;"><h3>Login Credentials</h3></div>
+          <div style="padding:16px;border-top:1px solid var(--border);">
+            <div class="field"><label class="lbl">New Admin Password</label><input type="password" id="set-admin-pw" placeholder="Leave blank to keep current"></div>
+            <div class="field"><label class="lbl">New Staff PIN</label><input type="password" id="set-staff-pin" placeholder="Leave blank to keep current"></div>
+            <div class="alert alert-warn" style="margin-bottom:0;font-size:12px;">Leave blank to keep current credentials.</div>
+          </div>
+        </div>
+        <div class="week-block">
+          <div class="week-header" style="cursor:default;pointer-events:none;"><h3>Microsoft 365 Email</h3></div>
+          <div style="padding:16px;border-top:1px solid var(--border);">
+            <div class="alert alert-info" style="font-size:12px;margin-bottom:12px;">Uses Microsoft Graph API with Mail.Send permission.</div>
+            <div class="field"><label class="lbl">Sender Email</label><input type="text" id="set-sender"></div>
+            <div class="field"><label class="lbl">Azure Client ID</label><input type="text" id="set-client-id"></div>
+            <div class="field"><label class="lbl">Azure Tenant ID</label><input type="text" id="set-tenant-id"></div>
+            <div class="field"><label class="lbl">Access Token</label><textarea id="set-access-token" placeholder="Paste Bearer token from Graph Explorer..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATA PANEL -->
+    <div id="panel-data" class="panel">
+      <div class="section-head"><h2>Data Management</h2></div>
+      <div class="grid2">
+        <div class="week-block">
+          <div class="week-header" style="cursor:default;pointer-events:none;"><h3>Export Backup</h3></div>
+          <div style="padding:16px;border-top:1px solid var(--border);">
+            <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">Download all data as a JSON backup. Save to OneDrive or SharePoint.</p>
+            <button class="btn btn-primary" onclick="exportData()">&#8595; Download Backup</button>
+          </div>
+        </div>
+        <div class="week-block">
+          <div class="week-header" style="cursor:default;pointer-events:none;"><h3>Import Backup</h3></div>
+          <div style="padding:16px;border-top:1px solid var(--border);">
+            <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">Restore from a previously exported JSON backup.</p>
+            <div class="field"><label class="lbl">Select JSON file</label><input type="file" id="import-file" accept=".json" style="border:none;padding:0;background:none;"></div>
+            <button class="btn btn-amber" onclick="importData()">&#8593; Import JSON</button>
+          </div>
+        </div>
+        <div class="week-block">
+          <div class="week-header" style="cursor:default;pointer-events:none;"><h3>Storage Info</h3></div>
+          <div style="padding:16px;border-top:1px solid var(--border);">
+            <p style="font-size:13px;color:var(--text2);margin-bottom:10px;">Data auto-saves to browser localStorage on every change.</p>
+            <div id="storage-info" style="font-size:13px;color:var(--text2);line-height:1.9;margin-bottom:14px;"></div>
+            <button class="btn btn-red btn-sm" onclick="clearAllData()">Clear All Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- EMAIL MODAL -->
+<div id="email-modal" class="modal-bg hidden">
+  <div class="modal">
+    <h3>Email Staff — Full Month Roster</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">Sends the complete month roster to all staff via Microsoft 365.</p>
+    <div id="email-preview" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px;font-size:11px;max-height:220px;overflow-y:auto;white-space:pre-wrap;font-family:'Courier New',monospace;color:var(--text2);"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeEmailModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="sendEmail()">Send Email</button>
+    </div>
+  </div>
+</div>
+
+<!-- CELL EDIT MODAL -->
+<div id="cell-modal" class="modal-bg hidden">
+  <div class="modal">
+    <h3 id="cell-modal-title">Edit Shift</h3>
+    <div class="field">
+      <label class="lbl">Shift Type</label>
+      <select id="cell-shift-type" onchange="onCellTypeChange()">
+        <option value="opening">Opening shift</option>
+        <option value="closing">Closing shift</option>
+        <option value="custom">Custom shift (discretionary)</option>
+        <option value="leave">Staff Leave</option>
+        <option value="off">OFF</option>
+        <option value="offsb">OFF (SB) — Standby</option>
+        <option value="wkdoff">Weekend OFF</option>
+        <option value="closed">Church Closed</option>
+      </select>
+    </div>
+    <div class="field hidden" id="leave-type-field">
+      <label class="lbl">Leave Type</label>
+      <select id="cell-leave-type">
+        <option value="Annual">Annual Leave</option>
+        <option value="Childcare">Childcare Leave</option>
+        <option value="Medical">Medical Leave</option>
+        <option value="Hospitalisation">Hospitalisation Leave</option>
+        <option value="Off-in-Lieu">Off-in-Lieu</option>
+        <option value="Birthday">Birthday Leave</option>
+      </select>
+    </div>
+    <div class="field hidden" id="custom-hours-field">
+      <label class="lbl">Custom shift hours (e.g. 9am-6pm)</label>
+      <input type="text" id="cell-custom-hours" placeholder="e.g. 9am-6pm">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeCellModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCellEdit()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// CONSTANTS & DEFAULT DATA
+// ═══════════════════════════════════════════════════
+const STORAGE_KEY = 'wesleymc_roster_v4';
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const WEEKDAYS = ['Mon','Tue','Wed','Thu','Fri'];
+const LEAVE_TYPES = ['Annual','Childcare','Medical','Hospitalisation','Off-in-Lieu','Birthday'];
+
+const DEFAULT_PH = {
+  2025: [],
+  2026: [
+    {name:"New Year's Day",        date:"2026-01-01"},
+    {name:"Chinese New Year",      date:"2026-02-17"},
+    {name:"Chinese New Year",      date:"2026-02-18"},
+    {name:"Hari Raya Puasa",       date:"2026-03-21"},
+    {name:"Good Friday",           date:"2026-04-03"},
+    {name:"Labour Day",            date:"2026-05-01"},
+    {name:"Hari Raya Haji",        date:"2026-05-27"},
+    {name:"Vesak Day",             date:"2026-05-31"},
+    {name:"National Day",          date:"2026-08-09"},
+    {name:"Deepavali",             date:"2026-11-08"},
+    {name:"Christmas Day",         date:"2026-12-25"},
+  ],
+  2027: [],
+  2028: [],
+};
+
+const DEFAULT_STAFF = [
+  {name:'Sam Choo', email:'samchoo@wesleymc.org',  off1:'Mon', off2:'Fri',  constraint:'', noSunOpening:false},
+  {name:'Chua',     email:'chua@wesleymc.org',     off1:'Fri', off2:'Wed',  constraint:'No Sun Opening (health)', noSunOpening:true},
+  {name:'Elisha',   email:'elisha@wesleymc.org',   off1:'Thu', off2:'Mon',  constraint:'', noSunOpening:false},
+  {name:'Martin',   email:'martinb@wesleymc.org',  off1:'Thu', off2:'Tue',  constraint:'', noSunOpening:false},
+  {name:'Adrian',   email:'adrian@wesleymc.org',   off1:'Fri', off2:'Wed',  constraint:'', noSunOpening:false},
+];
+
+let state = {
+  adminPw: 'admin123',
+  staffPin: '1234',
+  staff: JSON.parse(JSON.stringify(DEFAULT_STAFF)),
+  publicHolidays: JSON.parse(JSON.stringify(DEFAULT_PH)),
+  weekSetup: {},
+  roster: {},
+  emailSettings: {sender:'martinb@wesleymc.org', clientId:'', tenantId:'', accessToken:''},
+  currentMonth: new Date().getMonth(),
+  currentYear: new Date().getFullYear(),
+};
+
+let currentUser = null;
+let cellEditTarget = null;
+
+// ═══════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════
+function dayOfWeek(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+}
+function fmtDateFromStr(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function getPhForDate(dateStr) {
+  // Check all years
+  for(const yr of Object.keys(state.publicHolidays)) {
+    const found = (state.publicHolidays[yr]||[]).find(h=>h.date===dateStr);
+    if(found) return found;
+  }
+  return null;
+}
+function getPhForMonthDay(year, month, dayName) {
+  // Return PH names that fall on this dayName within this year-month
+  const results = [];
+  const yrPH = state.publicHolidays[year] || [];
+  yrPH.forEach(h => {
+    const d = new Date(h.date + 'T00:00:00');
+    if(d.getFullYear()===year && d.getMonth()===month && dayOfWeek(h.date)===dayName) {
+      results.push(h.name);
+    }
+  });
+  return results;
+}
+function isPublicHolidayDate(dateStr) {
+  return !!getPhForDate(dateStr);
+}
+
+function canStaffWorkShift(staffName, dayName, shiftType) {
+  const s = state.staff.find(s=>s.name===staffName);
+  if(s && s.noSunOpening && dayName==='Sun' && shiftType==='opening') return false;
+  return true;
+}
+
+// ═══════════════════════════════════════════════════
+// PERSISTENCE
+// ═══════════════════════════════════════════════════
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e) { showToast('Storage full — export a backup!','warn'); }
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) {
+      const saved = JSON.parse(raw);
+      // Deep merge publicHolidays so new default years are preserved
+      if(saved.publicHolidays) {
+        Object.keys(DEFAULT_PH).forEach(yr => {
+          if(!saved.publicHolidays[yr]) saved.publicHolidays[yr] = DEFAULT_PH[yr];
+        });
+      }
+      Object.assign(state, saved);
+    }
+  } catch(e) {}
+}
+
+// ═══════════════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════════════
+let loginMode = 'admin';
+function setLoginMode(m) {
+  loginMode = m;
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('on',(i===0&&m==='admin')||(i===1&&m==='staff')));
+  document.getElementById('admin-fields').classList.toggle('hidden',m!=='admin');
+  document.getElementById('staff-fields').classList.toggle('hidden',m!=='staff');
+}
+function doLogin() {
+  const err=document.getElementById('login-err'); err.textContent='';
+  if(loginMode==='admin'){
+    if(document.getElementById('admin-pw').value===state.adminPw){currentUser='admin';launchApp();}
+    else err.textContent='Incorrect password.';
+  } else {
+    if(document.getElementById('staff-pin').value===state.staffPin){currentUser='staff';launchApp();}
+    else err.textContent='Incorrect PIN.';
+  }
+}
+function doLogout(){
+  currentUser=null;
+  document.getElementById('admin-pw').value='';
+  document.getElementById('staff-pin').value='';
+  document.getElementById('login-err').textContent='';
+  showScreen('s-login');
+}
+function launchApp(){
+  showScreen('s-app');
+  const isAdmin=currentUser==='admin';
+  ['nav-setup','nav-ph','nav-settings','nav-data'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.style.display=isAdmin?'':'none';
+  });
+  document.getElementById('admin-roster-btns').style.display=isAdmin?'':'none';
+  document.getElementById('user-label').textContent=isAdmin?'Martin (Admin)':'Staff View';
+  document.getElementById('user-avatar').textContent=isAdmin?'M':'S';
+  showPanel('roster'); renderRosterMonth();
+}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));}
+function showPanel(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('on'));
+  const tabs=document.querySelectorAll('.nav-tab');
+  const idx={roster:0,setup:1,ph:2,settings:3,data:4}[name];
+  if(idx!==undefined&&tabs[idx]) tabs[idx].classList.add('on');
+  if(name==='setup') renderWeekSetup();
+  if(name==='ph') renderPHPanel();
+  if(name==='settings') renderSettings();
+  if(name==='data') renderDataInfo();
+}
+function changeMonth(d){
+  state.currentMonth+=d;
+  if(state.currentMonth>11){state.currentMonth=0;state.currentYear++;}
+  if(state.currentMonth<0){state.currentMonth=11;state.currentYear--;}
+  saveState(); renderMonthLabels(); renderRosterMonth();
+  const ap=document.querySelector('.panel.active');
+  if(ap&&ap.id==='panel-setup') renderWeekSetup();
+}
+function renderMonthLabels(){
+  const lbl=monthLabel(state.currentYear,state.currentMonth);
+  document.getElementById('roster-month-label').textContent=lbl;
+  document.getElementById('setup-month-label').textContent=lbl;
+}
+function monthLabel(y,m){return new Date(y,m,1).toLocaleString('default',{month:'long',year:'numeric'});}
+
+// ═══════════════════════════════════════════════════
+// DATE HELPERS
+// ═══════════════════════════════════════════════════
+function getWeeksInMonth(year,month){
+  const weeks=[],first=new Date(year,month,1),last=new Date(year,month+1,0);
+  let cur=new Date(first),dow=cur.getDay();
+  cur.setDate(cur.getDate()+(dow===0?-6:1-dow));
+  while(cur<=last){
+    const week=[];
+    for(let d=0;d<7;d++){
+      const dd=new Date(cur);dd.setDate(cur.getDate()+d);
+      const ds=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}`;
+      week.push({date:new Date(dd),dateStr:ds,dayName:DAYS[d],inMonth:dd.getMonth()===month});
+    }
+    weeks.push(week); cur.setDate(cur.getDate()+7);
+  }
+  return weeks;
+}
+function weekKey(y,m,wi){return `${y}-${m}-W${wi}`;}
+function monthKey(y,m){return `${y}-${m}`;}
+function fmtDate(d){return d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});}
+function fmtDateShort(d){return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});}
+function getSetup(wk){
+  if(!state.weekSetup[wk]) state.weekSetup[wk]={
+    churchClosed:[],churchEvents:[],leaves:[],weekendOff:{staff:'',day:''},martinCustom:[]
+  };
+  return state.weekSetup[wk];
+}
+
+// ═══════════════════════════════════════════════════
+// PUBLIC HOLIDAYS PANEL
+// ═══════════════════════════════════════════════════
+function renderPHPanel(){
+  const yr=parseInt(document.getElementById('ph-year-filter').value);
+  if(!state.publicHolidays[yr]) state.publicHolidays[yr]=[];
+  const list=state.publicHolidays[yr];
+  const tbody=document.getElementById('ph-tbody');
+  if(!list.length){tbody.innerHTML=`<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:20px;">No holidays for ${yr}. Click "+ Add Holiday" to add.</td></tr>`;return;}
+  tbody.innerHTML=list.map((h,i)=>`
+    <tr>
+      <td><input type="text" id="ph-name-${i}" value="${h.name}" style="font-size:13px;padding:5px 8px;"></td>
+      <td><input type="date" id="ph-date-${i}" value="${h.date}" onchange="updatePhDay(${i})" style="font-size:13px;padding:5px 8px;width:auto;"></td>
+      <td id="ph-day-${i}" style="font-weight:500;color:var(--accent);">${dayOfWeek(h.date)}</td>
+      <td style="text-align:center;"><button class="btn btn-red btn-xs" onclick="removePHRow(${i})">Remove</button></td>
+    </tr>`).join('');
+}
+function updatePhDay(i){
+  const val=document.getElementById(`ph-date-${i}`).value;
+  if(val) document.getElementById(`ph-day-${i}`).textContent=dayOfWeek(val);
+}
+function addPHRow(){
+  const yr=parseInt(document.getElementById('ph-year-filter').value);
+  if(!state.publicHolidays[yr]) state.publicHolidays[yr]=[];
+  state.publicHolidays[yr].push({name:'New Holiday',date:`${yr}-01-01`});
+  saveState(); renderPHPanel();
+}
+function removePHRow(i){
+  const yr=parseInt(document.getElementById('ph-year-filter').value);
+  state.publicHolidays[yr].splice(i,1);
+  saveState(); renderPHPanel();
+}
+function savePH(){
+  const yr=parseInt(document.getElementById('ph-year-filter').value);
+  if(!state.publicHolidays[yr]) state.publicHolidays[yr]=[];
+  const list=state.publicHolidays[yr];
+  list.forEach((h,i)=>{
+    const n=document.getElementById(`ph-name-${i}`), d=document.getElementById(`ph-date-${i}`);
+    if(n) h.name=n.value; if(d) h.date=d.value;
+  });
+  saveState(); renderPHPanel(); showToast('Public holidays saved!','green');
+}
+
+// ═══════════════════════════════════════════════════
+// WEEK SETUP RENDER
+// ═══════════════════════════════════════════════════
+function renderWeekSetup(){
+  const weeks=getWeeksInMonth(state.currentYear,state.currentMonth);
+  const cont=document.getElementById('weeks-container'); cont.innerHTML='';
+  weeks.forEach((week,wi)=>{
+    const wk=weekKey(state.currentYear,state.currentMonth,wi);
+    const setup=getSetup(wk);
+    const monDate=week.find(d=>d.dayName==='Mon'), sunDate=week.find(d=>d.dayName==='Sun');
+    const label=`Week ${wi+1}: ${fmtDate(monDate.date)} — ${fmtDate(sunDate.date)}`;
+    // Get PH for this week
+    const weekPH=[];
+    week.forEach(d=>{
+      const ph=getPhForDate(d.dateStr);
+      if(ph) weekPH.push(`${ph.name} (${d.dayName})`);
+    });
+    const block=document.createElement('div'); block.className='week-block';
+    block.innerHTML=`
+      <div class="week-header" onclick="toggleWeek(this)">
+        <h3>${label}${weekPH.length?` <span style="color:var(--red);font-weight:400;font-size:12px;">· PH: ${weekPH.join(', ')}</span>`:''}</h3>
+        <div class="week-header-r">
+          <span class="badge ${isWeekConfigured(setup)?'badge-green':'badge-gray'}" id="wk-badge-${wi}">${isWeekConfigured(setup)?'Configured':'Not configured'}</span>
+          <span class="chevron">&#9660;</span>
+        </div>
+      </div>
+      <div class="week-body ${wi===0?'open':''}" id="wk-body-${wi}">
+        ${weekPH.length?`<div class="alert alert-red" style="font-size:12px;margin-bottom:12px;">🗓 Public Holidays this week (auto-applied as Church Closed): <strong>${weekPH.join(' | ')}</strong></div>`:''}
+        <div class="grid2" style="margin-bottom:16px;">
+          <div>
+            <div class="field">
+              <label class="lbl" style="color:var(--amber);">&#9632; Church Special Events (Church Closed)</label>
+              <div class="alert alert-warn" style="font-size:11px;padding:6px 10px;margin-bottom:6px;">Church closed for event. e.g. "Church Anniversary"</div>
+              <div id="ce-closed-${wi}">${buildEventEntries('cec',wi,setup.churchClosed||[],'amber')}</div>
+              <button class="btn btn-ghost btn-xs" onclick="addEventEntry(${wi},'cec')">+ Add closed event</button>
+            </div>
+            <div class="field">
+              <label class="lbl" style="color:var(--teal);">&#9632; Church Events (Church Open)</label>
+              <div class="alert alert-info" style="font-size:11px;padding:6px 10px;margin-bottom:6px;">Church open. e.g. "Wedding", "TRAC Meeting", "TTT Graduation"</div>
+              <div id="ce-open-${wi}">${buildEventEntries('ceo',wi,setup.churchEvents||[],'teal')}</div>
+              <button class="btn btn-ghost btn-xs" onclick="addEventEntry(${wi},'ceo')">+ Add open event</button>
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label class="lbl">Weekend Off This Week</label>
+              <div class="grid2">
+                <div><label class="lbl" style="font-size:10px;">Staff</label>
+                  <select id="wkdoff-staff-${wi}">
+                    <option value="">— None —</option>
+                    ${state.staff.map(s=>`<option value="${s.name}" ${(setup.weekendOff&&setup.weekendOff.staff===s.name)?'selected':''}>${s.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div><label class="lbl" style="font-size:10px;">Day</label>
+                  <select id="wkdoff-day-${wi}">
+                    <option value="">—</option>
+                    <option value="Sat" ${(setup.weekendOff&&setup.weekendOff.day==='Sat')?'selected':''}>Sat</option>
+                    <option value="Sun" ${(setup.weekendOff&&setup.weekendOff.day==='Sun')?'selected':''}>Sun</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl">Martin's Custom Shifts</label>
+              <div id="martin-shifts-${wi}">
+                ${(setup.martinCustom||[]).map((mc,mi)=>`
+                  <div class="inline-row">
+                    <select id="martin-day-${wi}-${mi}">${DAYS.map(d=>`<option ${mc.day===d?'selected':''}>${d}</option>`).join('')}</select>
+                    <input type="text" id="martin-hrs-${wi}-${mi}" value="${mc.hours}" placeholder="e.g. 9am-6pm" style="max-width:130px;">
+                    <button class="btn btn-red btn-xs" onclick="removeMartin(${wi},${mi})">✕</button>
+                  </div>`).join('')}
+              </div>
+              <button class="btn btn-ghost btn-xs" style="margin-top:6px;" onclick="addMartin(${wi})">+ Custom shift</button>
+            </div>
+          </div>
+        </div>
+        <!-- Annual / Staff Leaves -->
+        <div>
+          <label class="lbl">Staff Leaves</label>
+          <div id="leaves-${wi}">
+            ${(setup.leaves||[]).map((lv,li)=>`
+              <div class="inline-row" style="padding:8px;background:var(--surface2);border-radius:var(--r);margin-bottom:6px;align-items:flex-start;">
+                <div style="display:flex;flex-direction:column;gap:4px;min-width:130px;">
+                  <select id="leave-staff-${wi}-${li}" style="font-size:12px;">
+                    ${state.staff.map(s=>`<option value="${s.name}" ${lv.staff===s.name?'selected':''}>${s.name}</option>`).join('')}
+                  </select>
+                  <select id="leave-type-${wi}-${li}" style="font-size:12px;">
+                    ${LEAVE_TYPES.map(t=>`<option value="${t}" ${lv.leaveType===t?'selected':''}>${t} Leave</option>`).join('')}
+                  </select>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                  ${DAYS.map(d=>{const on=(lv.days||[]).includes(d);return `<label class="day-chip ${on?'on-red':''}" onclick="toggleDayChip(this,'red')"><input type="checkbox" class="lv-chk" data-wi="${wi}" data-li="${li}" data-day="${d}" ${on?'checked':''} style="display:none;"> ${d}</label>`;}).join('')}
+                </div>
+                <button class="btn btn-red btn-xs" onclick="removeLeave(${wi},${li})" style="align-self:center;">✕</button>
+              </div>`).join('')}
+          </div>
+          <button class="btn btn-ghost btn-xs" style="margin-top:6px;" onclick="addLeave(${wi})">+ Add leave</button>
+        </div>
+      </div>`;
+    cont.appendChild(block);
+  });
+}
+
+function buildEventEntries(prefix,wi,items,color){
+  if(!items||!items.length) return '';
+  return items.map((ev,idx)=>`
+    <div class="event-tag-row" id="${prefix}-row-${wi}-${idx}">
+      <div style="display:flex;flex-wrap:wrap;gap:4px;">
+        ${DAYS.map(d=>{const on=(ev.days||[]).includes(d);return `<label class="day-chip ${on?'on-'+color:''}" onclick="toggleDayChip(this,'${color}')"><input type="checkbox" class="${prefix}-day-chk" data-wi="${wi}" data-idx="${idx}" data-day="${d}" ${on?'checked':''} style="display:none;"> ${d}</label>`;}).join('')}
+      </div>
+      <input type="text" id="${prefix}-name-${wi}-${idx}" value="${ev.name||''}" placeholder="Event name" style="flex:1;min-width:160px;max-width:260px;font-size:13px;">
+      <button class="btn btn-red btn-xs" onclick="removeEventEntry('${prefix}',${wi},${idx})">✕</button>
+    </div>`).join('');
+}
+
+function toggleDayChip(label,color){
+  const inp=label.querySelector('input'); inp.checked=!inp.checked;
+  label.classList.toggle('on-'+color,inp.checked);
+}
+function addEventEntry(wi,prefix){
+  const wk=weekKey(state.currentYear,state.currentMonth,wi);
+  const setup=getSetup(wk);
+  const key=prefix==='cec'?'churchClosed':'churchEvents';
+  if(!setup[key]) setup[key]=[];
+  setup[key].push({days:[],name:''}); saveState(); renderWeekSetup();
+}
+function removeEventEntry(prefix,wi,idx){
+  const wk=weekKey(state.currentYear,state.currentMonth,wi);
+  const setup=getSetup(wk);
+  const key=prefix==='cec'?'churchClosed':'churchEvents';
+  setup[key].splice(idx,1); saveState(); renderWeekSetup();
+}
+function isWeekConfigured(s){
+  return (s.churchClosed&&s.churchClosed.length)||(s.churchEvents&&s.churchEvents.length)||
+    (s.leaves&&s.leaves.length)||(s.weekendOff&&s.weekendOff.staff)||(s.martinCustom&&s.martinCustom.length);
+}
+function toggleWeek(h){const b=h.nextElementSibling;const o=b.classList.toggle('open');const c=h.querySelector('.chevron');if(c)c.style.transform=o?'':'rotate(-90deg)';}
+function addLeave(wi){const wk=weekKey(state.currentYear,state.currentMonth,wi);const s=getSetup(wk);if(!s.leaves)s.leaves=[];s.leaves.push({staff:state.staff[0].name,days:[],leaveType:'Annual'});saveState();renderWeekSetup();}
+function removeLeave(wi,li){const wk=weekKey(state.currentYear,state.currentMonth,wi);getSetup(wk).leaves.splice(li,1);saveState();renderWeekSetup();}
+function addMartin(wi){const wk=weekKey(state.currentYear,state.currentMonth,wi);const s=getSetup(wk);if(!s.martinCustom)s.martinCustom=[];s.martinCustom.push({day:'Mon',hours:''});saveState();renderWeekSetup();}
+function removeMartin(wi,mi){const wk=weekKey(state.currentYear,state.currentMonth,wi);getSetup(wk).martinCustom.splice(mi,1);saveState();renderWeekSetup();}
+
+function saveWeekSetup(){
+  const weeks=getWeeksInMonth(state.currentYear,state.currentMonth);
+  weeks.forEach((week,wi)=>{
+    const wk=weekKey(state.currentYear,state.currentMonth,wi);
+    const setup=getSetup(wk);
+    setup.churchClosed=(setup.churchClosed||[]).map((ev,idx)=>{
+      const days=[];
+      document.querySelectorAll(`.cec-day-chk[data-wi="${wi}"][data-idx="${idx}"]`).forEach(c=>{if(c.checked)days.push(c.dataset.day);});
+      const ne=document.getElementById(`cec-name-${wi}-${idx}`);
+      return {days,name:ne?ne.value:ev.name};
+    });
+    setup.churchEvents=(setup.churchEvents||[]).map((ev,idx)=>{
+      const days=[];
+      document.querySelectorAll(`.ceo-day-chk[data-wi="${wi}"][data-idx="${idx}"]`).forEach(c=>{if(c.checked)days.push(c.dataset.day);});
+      const ne=document.getElementById(`ceo-name-${wi}-${idx}`);
+      return {days,name:ne?ne.value:ev.name};
+    });
+    const ws=document.getElementById(`wkdoff-staff-${wi}`),wd=document.getElementById(`wkdoff-day-${wi}`);
+    setup.weekendOff={staff:ws?ws.value:'',day:wd?wd.value:''};
+    setup.leaves=(setup.leaves||[]).map((lv,li)=>{
+      const sel=document.getElementById(`leave-staff-${wi}-${li}`);
+      const typ=document.getElementById(`leave-type-${wi}-${li}`);
+      const days=[];
+      document.querySelectorAll(`.lv-chk[data-wi="${wi}"][data-li="${li}"]`).forEach(c=>{if(c.checked)days.push(c.dataset.day);});
+      return {staff:sel?sel.value:lv.staff,days,leaveType:typ?typ.value:(lv.leaveType||'Annual')};
+    });
+    setup.martinCustom=(setup.martinCustom||[]).map((mc,mi)=>{
+      const s=document.getElementById(`martin-day-${wi}-${mi}`),h=document.getElementById(`martin-hrs-${wi}-${mi}`);
+      return {day:s?s.value:mc.day,hours:h?h.value:mc.hours};
+    });
+  });
+  saveState(); showToast('Week setup saved!','green');
+}
+
+// ═══════════════════════════════════════════════════
+// ROSTER GENERATION
+// ═══════════════════════════════════════════════════
+function getShiftTimes(dayName,type){
+  if(type==='opening') return dayName==='Sun'?'5am–2pm':'7am–4pm';
+  if(type==='closing'){if(dayName==='Sun')return '11am–8pm';if(dayName==='Sat')return '1pm–10pm';return '2pm–11pm';}
+  return '';
+}
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(Math.imul(31,h)+s.charCodeAt(i))|0;return Math.abs(h);}
+
+function autoAssignCarpark(dayObj, assignments, seed) {
+  // Carpark AM: one person from opening shift (Mon-Sat only)
+  // Carpark PM: one person from closing shift (Mon-Sat only)
+  if(dayObj.dayName==='Sun') return {am:'',pm:''};
+  const openStaff = state.staff.filter(s=>assignments[s.name]&&assignments[s.name].type==='opening').map(s=>s.name);
+  const closeStaff = state.staff.filter(s=>assignments[s.name]&&assignments[s.name].type==='closing').map(s=>s.name);
+  // Deterministic pick
+  const am = openStaff.length ? openStaff[hashStr('am'+seed)%openStaff.length] : '';
+  const pm = closeStaff.length ? closeStaff[hashStr('pm'+seed)%closeStaff.length] : '';
+  return {am, pm};
+}
+
+function simulateRoster(){
+  saveWeekSetup();
+  const weeks=getWeeksInMonth(state.currentYear,state.currentMonth);
+  const mk=monthKey(state.currentYear,state.currentMonth);
+  const genWeeks=[]; const conflicts=[];
+
+  weeks.forEach((week,wi)=>{
+    const wk=weekKey(state.currentYear,state.currentMonth,wi);
+    const setup=getSetup(wk);
+    const weekResult={weekKey:wk,weekIdx:wi,days:[]};
+    const prevDay={};
+    if(wi>0&&genWeeks[wi-1]){
+      const pd=genWeeks[wi-1].days,ld=pd[pd.length-1];
+      if(ld&&ld.assignments) Object.entries(ld.assignments).forEach(([n,sh])=>prevDay[n]=sh);
+    }
+
+    week.forEach((dayObj,di)=>{
+      const {date,dateStr,dayName,inMonth}=dayObj;
+      const assignments={};
+      const isWknd=dayName==='Sat'||dayName==='Sun';
+
+      // Check PH from PH tab
+      const phEntry=getPhForDate(dateStr);
+      const isHoliday=!!phEntry;
+      // Check church closed events
+      const isChurchClosed=(setup.churchClosed||[]).some(ev=>(ev.days||[]).includes(dayName));
+      const isClosed=isHoliday||isChurchClosed;
+
+      // Open events
+      const openEvents=(setup.churchEvents||[]).filter(ev=>(ev.days||[]).includes(dayName));
+
+      // Notes for this day
+      const notes=[];
+      if(phEntry) notes.push({type:'ph',text:phEntry.name});
+      (setup.churchClosed||[]).forEach(ev=>{if((ev.days||[]).includes(dayName)&&ev.name)notes.push({type:'ev-closed',text:ev.name});});
+      (setup.churchEvents||[]).forEach(ev=>{if((ev.days||[]).includes(dayName)&&ev.name)notes.push({type:'ev-open',text:ev.name});});
+
+      if(isClosed){
+        const closedLabel=phEntry?`${phEntry.name}`:'Church Closed';
+        state.staff.forEach(s=>assignments[s.name]={type:'closed',label:closedLabel});
+        weekResult.days.push({date,dateStr,dayName,inMonth,assignments,openEvents,notes,carpark:{am:'',pm:''}});
+        Object.entries(assignments).forEach(([n,sh])=>prevDay[n]=sh);
+        return;
+      }
+
+      const minOpen=isWknd?2:1,minClose=isWknd?2:1;
+      const status={};
+      state.staff.forEach(s=>{
+        const onLeave=(setup.leaves||[]).find(lv=>lv.staff===s.name&&(lv.days||[]).includes(dayName));
+        if(onLeave){status[s.name]={type:'leave',leaveType:onLeave.leaveType||'Annual'};return;}
+        const wo=setup.weekendOff;
+        if(wo&&wo.staff===s.name&&wo.day===dayName){status[s.name]='wkdoff';return;}
+        if(!isWknd){if(s.off1===dayName){status[s.name]='off';return;}if(s.off2===dayName){status[s.name]='offsb';return;}}
+        status[s.name]='available';
+      });
+
+      const martinCustom=(setup.martinCustom||[]).find(mc=>mc.day===dayName);
+      const available=state.staff.filter(s=>status[s.name]==='available');
+      const seed=wi*100+di;
+      const shuffled=[...available].sort((a,b)=>hashStr(a.name+seed)-hashStr(b.name+seed));
+      const canOpen=shuffled.filter(s=>!(prevDay[s.name]&&prevDay[s.name].type==='closing')&&canStaffWorkShift(s.name,dayName,'opening'));
+      const canClose=shuffled.filter(s=>canStaffWorkShift(s.name,dayName,'closing'));
+      const openAssigned=canOpen.slice(0,minOpen).map(s=>s.name);
+      const closeAssigned=[];
+      for(const s of canClose){if(closeAssigned.length>=minClose)break;if(!openAssigned.includes(s.name))closeAssigned.push(s.name);}
+
+      if(openAssigned.length<minOpen) conflicts.push(`Week ${wi+1}, ${dayName}: Only ${openAssigned.length}/${minOpen} opening staff available.`);
+      if(closeAssigned.length<minClose) conflicts.push(`Week ${wi+1}, ${dayName}: Only ${closeAssigned.length}/${minClose} closing staff available.`);
+
+      state.staff.forEach(s=>{
+        const st=status[s.name];
+        if(st&&typeof st==='object'&&st.type==='leave'){assignments[s.name]={type:'leave',label:`${st.leaveType} Leave`,leaveType:st.leaveType};return;}
+        if(st==='wkdoff'){assignments[s.name]={type:'wkdoff',label:'Weekend OFF'};return;}
+        if(st==='off'){assignments[s.name]={type:'off',label:'OFF'};return;}
+        if(st==='offsb'){assignments[s.name]={type:'offsb',label:'OFF (SB)'};return;}
+        if(s.name==='Martin'&&martinCustom&&martinCustom.hours){assignments[s.name]={type:'custom',label:martinCustom.hours,customHours:martinCustom.hours};return;}
+        if(openAssigned.includes(s.name)){assignments[s.name]={type:'opening',label:'Opening',time:getShiftTimes(dayName,'opening')};return;}
+        if(closeAssigned.includes(s.name)){assignments[s.name]={type:'closing',label:'Closing',time:getShiftTimes(dayName,'closing')};return;}
+        assignments[s.name]={type:'opening',label:'Opening',time:getShiftTimes(dayName,'opening')};
+      });
+
+      const carpark=autoAssignCarpark(dayObj,assignments,seed);
+      weekResult.days.push({date,dateStr,dayName,inMonth,assignments,openEvents,notes,carpark});
+      Object.entries(assignments).forEach(([n,sh])=>prevDay[n]=sh);
+    });
+    genWeeks.push(weekResult);
+  });
+
+  state.roster[mk]={generated:true,lastGen:new Date().toISOString(),weeks:genWeeks,conflicts};
+  saveState(); renderRosterMonth();
+  if(conflicts.length) showToast(`Roster generated — ${conflicts.length} conflict(s).`,'warn');
+  else showToast('Roster generated successfully!','green');
+}
+
+function updateRoster(){simulateRoster();}
+
+// ═══════════════════════════════════════════════════
+// ROSTER RENDER
+// ═══════════════════════════════════════════════════
+function renderRosterMonth(){
+  renderMonthLabels();
+  const mk=monthKey(state.currentYear,state.currentMonth);
+  const rd=state.roster[mk];
+  const area=document.getElementById('roster-area');
+  document.getElementById('roster-status-text').textContent=rd&&rd.generated?
+    `Roster for ${monthLabel(state.currentYear,state.currentMonth)} — ${rd.conflicts&&rd.conflicts.length?rd.conflicts.length+' conflict(s)':'All shifts covered ✓'}`
+    :'No roster generated yet. Configure weeks in Week Setup, then click Simulate.';
+  document.getElementById('roster-last-gen').textContent=rd&&rd.lastGen?`Last generated: ${new Date(rd.lastGen).toLocaleString()}`:'';
+  document.getElementById('conflicts-area').innerHTML='';
+
+  if(!rd||!rd.generated){
+    area.innerHTML=`<div class="empty-state"><div class="es-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg></div><p>Click <strong>Simulate</strong> to generate the roster.</p></div>`;
+    return;
+  }
+  if(rd.conflicts&&rd.conflicts.length){
+    document.getElementById('conflicts-area').innerHTML=`<div class="alert alert-warn" style="margin-bottom:14px;"><strong>⚠ Conflicts:</strong><div style="margin-top:8px;">${rd.conflicts.map(c=>`<div class="conflict-item">${c}</div>`).join('')}</div></div>`;
+  }
+
+  const isAdmin=currentUser==='admin';
+  let html='';
+  rd.weeks.forEach((week,wi)=>{
+    const mon=week.days.find(d=>d.dayName==='Mon'),sun=week.days.find(d=>d.dayName==='Sun');
+    html+=`<div class="week-divider">Week ${wi+1} &nbsp;·&nbsp; ${fmtDateShort(mon.date)} – ${fmtDateShort(sun.date)}</div>`;
+    html+=`<div class="roster-wrap" style="margin-bottom:20px;"><table class="rtable"><thead><tr><th class="name-col">Staff</th>`;
+    week.days.forEach(d=>{
+      const isWknd=d.dayName==='Sat'||d.dayName==='Sun';
+      html+=`<th class="${isWknd?'wknd-col':''}" style="opacity:${d.inMonth?1:.45};">${d.dayName}<br><span style="font-weight:400;font-size:10px;opacity:.8;">${fmtDateShort(d.date)}</span></th>`;
+    });
+    html+=`</tr></thead><tbody>`;
+
+    // Staff rows
+    state.staff.forEach(s=>{
+      html+=`<tr><td class="name-cell">${s.name}${s.constraint?`<span class="constraint-note" title="${s.constraint}">⚠</span>`:''}</td>`;
+      week.days.forEach((d,di)=>{
+        const sh=d.assignments&&d.assignments[s.name];
+        const cls=sh?shiftCls(sh.type):'sh-off';
+        const isWknd=d.dayName==='Sat'||d.dayName==='Sun';
+        const editAttr=isAdmin?`onclick="openCellEdit(${wi},${di},'${s.name}')" style="cursor:pointer;" title="Click to edit"`:'';
+        html+=`<td class="${isWknd?'wknd':''}" ${editAttr}><div class="shift-cell ${cls}">`;
+        if(sh&&sh.type==='leave'){
+          html+=`<span class="sh-leavetype">${sh.leaveType||'Annual'}</span><span style="font-size:10px;color:var(--red);">Leave</span>`;
+        } else {
+          html+=`<span>${sh?sh.label:'—'}</span>`;
+          if(sh&&(sh.time||sh.customHours)) html+=`<span class="sh-time">${sh.time||sh.customHours}</span>`;
+        }
+        html+=`</div></td>`;
+      });
+      html+=`</tr>`;
+    });
+
+    // Carpark AM row (Mon-Sat)
+    html+=`<tr><td class="cp-label">Carpark (AM)<br><span style="font-size:10px;font-weight:400;color:var(--text2);">10:30–11:30am</span></td>`;
+    week.days.forEach((d,di)=>{
+      if(d.dayName==='Sun'){html+=`<td class="wknd cp-cell" style="color:var(--text3);font-size:11px;">—</td>`;return;}
+      const cp=d.carpark||{};
+      if(isAdmin){
+        html+=`<td class="cp-cell"><select class="cp-select" onchange="saveCarparkEdit(${wi},${di},'am',this.value)">
+          <option value="">—</option>
+          ${state.staff.map(s=>`<option value="${s.name}" ${cp.am===s.name?'selected':''}>${s.name}</option>`).join('')}
+        </select></td>`;
+      } else {
+        html+=`<td class="cp-cell">${cp.am||'—'}</td>`;
+      }
+    });
+    html+=`</tr>`;
+
+    // Carpark PM row (Mon-Sat)
+    html+=`<tr><td class="cp-label">Carpark (PM)<br><span style="font-size:10px;font-weight:400;color:var(--text2);">4:30–5:30pm</span></td>`;
+    week.days.forEach((d,di)=>{
+      if(d.dayName==='Sun'){html+=`<td class="wknd cp-cell" style="color:var(--text3);font-size:11px;">—</td>`;return;}
+      const cp=d.carpark||{};
+      if(isAdmin){
+        html+=`<td class="cp-cell"><select class="cp-select" onchange="saveCarparkEdit(${wi},${di},'pm',this.value)">
+          <option value="">—</option>
+          ${state.staff.map(s=>`<option value="${s.name}" ${cp.pm===s.name?'selected':''}>${s.name}</option>`).join('')}
+        </select></td>`;
+      } else {
+        html+=`<td class="cp-cell">${cp.pm||'—'}</td>`;
+      }
+    });
+    html+=`</tr>`;
+
+    // Notes row
+    const hasNotes=week.days.some(d=>(d.notes&&d.notes.length)||(d.openEvents&&d.openEvents.length));
+    if(hasNotes){
+      html+=`<tr><td class="notes-label">Notes</td>`;
+      week.days.forEach(d=>{
+        const tags=[];
+        (d.notes||[]).forEach(n=>tags.push(`<span class="note-tag ${n.type}">${n.text}</span>`));
+        (d.openEvents||[]).forEach(ev=>{if(ev.name)tags.push(`<span class="note-tag ev-open">${ev.name}</span>`);});
+        html+=`<td class="notes-cell">${tags.join('')||''}</td>`;
+      });
+      html+=`</tr>`;
+    }
+
+    html+=`</tbody></table></div>`;
+  });
+
+  // Legend
+  html+=`<div class="legend"><span class="legend-lbl">Legend:</span>
+    ${[['sh-opening','Opening'],['sh-closing','Closing'],['sh-custom','Custom']].map(([c,l])=>`<div class="shift-cell ${c}" style="min-height:auto;padding:3px 10px;font-size:11px;">${l}</div>`).join('')}
+    <div class="shift-cell sh-leave" style="min-height:auto;padding:3px 10px;font-size:11px;color:var(--red);">Leave (type)</div>
+    ${[['sh-off','OFF'],['sh-offsb','OFF (SB)'],['sh-wkdoff','Weekend OFF'],['sh-closed','Church Closed']].map(([c,l])=>`<div class="shift-cell ${c}" style="min-height:auto;padding:3px 10px;font-size:11px;">${l}</div>`).join('')}
+    <span class="note-tag ph">Public Holiday</span>
+    <span class="note-tag ev-open">Open Event</span>
+    <span class="note-tag ev-closed">Closed Event</span>
+  </div>`;
+  area.innerHTML=html;
+}
+
+function shiftCls(type){return {opening:'sh-opening',closing:'sh-closing',custom:'sh-custom',off:'sh-off',offsb:'sh-offsb',closed:'sh-closed',leave:'sh-leave',wkdoff:'sh-wkdoff'}[type]||'sh-off';}
+
+// Save carpark edit directly
+function saveCarparkEdit(wi,di,slot,val){
+  const mk=monthKey(state.currentYear,state.currentMonth);
+  const rd=state.roster[mk]; if(!rd) return;
+  if(!rd.weeks[wi].days[di].carpark) rd.weeks[wi].days[di].carpark={};
+  rd.weeks[wi].days[di].carpark[slot]=val;
+  saveState();
+}
+
+// ═══════════════════════════════════════════════════
+// CELL EDIT MODAL
+// ═══════════════════════════════════════════════════
+function openCellEdit(wi,di,staffName){
+  const mk=monthKey(state.currentYear,state.currentMonth);
+  const rd=state.roster[mk]; if(!rd) return;
+  const day=rd.weeks[wi].days[di]; const sh=day.assignments[staffName];
+  cellEditTarget={wi,di,staffName};
+  document.getElementById('cell-modal-title').textContent=`Edit: ${staffName} — ${day.dayName} ${fmtDateShort(day.date)}`;
+  const sel=document.getElementById('cell-shift-type'); sel.value=sh?sh.type:'off';
+  document.getElementById('cell-leave-type').value=(sh&&sh.leaveType)||'Annual';
+  document.getElementById('cell-custom-hours').value=(sh&&sh.customHours)||'';
+  onCellTypeChange();
+  document.getElementById('cell-modal').classList.remove('hidden');
+}
+function onCellTypeChange(){
+  const v=document.getElementById('cell-shift-type').value;
+  document.getElementById('leave-type-field').classList.toggle('hidden',v!=='leave');
+  document.getElementById('custom-hours-field').classList.toggle('hidden',v!=='custom');
+}
+function closeCellModal(){document.getElementById('cell-modal').classList.add('hidden');cellEditTarget=null;}
+function saveCellEdit(){
+  if(!cellEditTarget) return;
+  const {wi,di,staffName}=cellEditTarget;
+  const mk=monthKey(state.currentYear,state.currentMonth);
+  const type=document.getElementById('cell-shift-type').value;
+  const leaveType=document.getElementById('cell-leave-type').value;
+  const customHours=document.getElementById('cell-custom-hours').value;
+  const day=state.roster[mk].weeks[wi].days[di];
+  const labels={opening:'Opening',closing:'Closing',custom:customHours||'Custom',off:'OFF',offsb:'OFF (SB)',closed:'Church Closed',leave:`${leaveType} Leave`,wkdoff:'Weekend OFF'};
+  day.assignments[staffName]={type,label:labels[type]||type,time:getShiftTimes(day.dayName,type),customHours:type==='custom'?customHours:undefined,leaveType:type==='leave'?leaveType:undefined};
+  saveState(); closeCellModal(); renderRosterMonth(); showToast('Shift updated.','green');
+}
+
+// ═══════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════
+function renderSettings(){
+  const tb=document.querySelector('#staff-table tbody');
+  tb.innerHTML=state.staff.map((s,i)=>`
+    <tr>
+      <td><input type="text" id="sn-${i}" value="${s.name}" style="min-width:90px;font-weight:600;"></td>
+      <td><input type="email" id="se-${i}" value="${s.email||''}"></td>
+      <td><input type="text" id="sc-${i}" value="${s.constraint||''}" placeholder="e.g. No Sun Opening" style="min-width:130px;"></td>
+      <td><button class="btn btn-red btn-xs" onclick="removeStaff(${i})">✕</button></td>
+    </tr>`).join('');
+  const ob=document.querySelector('#offdays-table tbody');
+  ob.innerHTML=state.staff.map((s,i)=>`
+    <tr>
+      <td style="font-weight:500;">${s.name}</td>
+      <td><select id="od1-${i}">${WEEKDAYS.map(d=>`<option ${s.off1===d?'selected':''}>${d}</option>`).join('')}</select></td>
+      <td><select id="od2-${i}">${WEEKDAYS.map(d=>`<option ${s.off2===d?'selected':''}>${d}</option>`).join('')}</select></td>
+    </tr>`).join('');
+  document.getElementById('set-admin-pw').value='';
+  document.getElementById('set-staff-pin').value='';
+  document.getElementById('set-sender').value=state.emailSettings.sender||'';
+  document.getElementById('set-client-id').value=state.emailSettings.clientId||'';
+  document.getElementById('set-tenant-id').value=state.emailSettings.tenantId||'';
+  document.getElementById('set-access-token').value=state.emailSettings.accessToken||'';
+}
+function addStaffRow(){
+  state.staff.push({name:'New Staff',email:'',off1:'Mon',off2:'Tue',constraint:'',noSunOpening:false});
+  saveState(); renderSettings(); showToast('New staff added. Edit details then Save Settings.','green');
+}
+function removeStaff(i){
+  if(!confirm(`Remove ${state.staff[i].name}?`)) return;
+  state.staff.splice(i,1); saveState(); renderSettings(); showToast('Staff removed.','warn');
+}
+function saveSettings(){
+  state.staff.forEach((s,i)=>{
+    const n=document.getElementById(`sn-${i}`),e=document.getElementById(`se-${i}`),c=document.getElementById(`sc-${i}`);
+    if(n) s.name=n.value; if(e) s.email=e.value; if(c) s.constraint=c.value;
+    s.noSunOpening=s.constraint.toLowerCase().includes('sun')&&s.constraint.toLowerCase().includes('open');
+    const o1=document.getElementById(`od1-${i}`),o2=document.getElementById(`od2-${i}`);
+    if(o1) s.off1=o1.value; if(o2) s.off2=o2.value;
+  });
+  const np=document.getElementById('set-admin-pw').value,np2=document.getElementById('set-staff-pin').value;
+  if(np) state.adminPw=np; if(np2) state.staffPin=np2;
+  state.emailSettings.sender=document.getElementById('set-sender').value;
+  state.emailSettings.clientId=document.getElementById('set-client-id').value;
+  state.emailSettings.tenantId=document.getElementById('set-tenant-id').value;
+  state.emailSettings.accessToken=document.getElementById('set-access-token').value;
+  saveState(); renderSettings(); showToast('Settings saved!','green');
+}
+
+// ═══════════════════════════════════════════════════
+// EMAIL
+// ═══════════════════════════════════════════════════
+function buildEmailBody(){
+  const mk=monthKey(state.currentYear,state.currentMonth);
+  const rd=state.roster[mk]; if(!rd||!rd.generated) return null;
+  const div='='.repeat(56);
+  let b=`FACILITIES ROSTER — ${monthLabel(state.currentYear,state.currentMonth).toUpperCase()}\nWesley Methodist Church\n${div}\n\n`;
+  rd.weeks.forEach((week,wi)=>{
+    const mon=week.days.find(d=>d.dayName==='Mon'),sun=week.days.find(d=>d.dayName==='Sun');
+    b+=`WEEK ${wi+1}: ${fmtDate(mon.date)} – ${fmtDate(sun.date)}\n${'-'.repeat(40)}\n`;
+    week.days.forEach(d=>{
+      const notes=(d.notes||[]).map(n=>n.text).join(', ');
+      b+=`\n  ${d.dayName} ${fmtDateShort(d.date)}${notes?' ['+notes+']':''}:\n`;
+      state.staff.forEach(s=>{
+        const sh=d.assignments&&d.assignments[s.name];
+        const detail=sh?((sh.type==='leave')?`${sh.leaveType||'Annual'} Leave`:(sh.time||sh.customHours?`${sh.label} (${sh.time||sh.customHours})`:sh.label)):'—';
+        b+=`    ${s.name.padEnd(12)} ${detail}\n`;
+      });
+      if(d.carpark&&(d.carpark.am||d.carpark.pm)&&d.dayName!=='Sun'){
+        b+=`    Carpark AM (10:30-11:30am): ${d.carpark.am||'—'}\n`;
+        b+=`    Carpark PM (4:30-5:30pm): ${d.carpark.pm||'—'}\n`;
+      }
+    });
+    b+='\n';
+  });
+  b+=`${div}\nGenerated: ${new Date().toLocaleString()}\nWesley MC Facilities Management System`;
+  return b;
+}
+function showEmailModal(){const body=buildEmailBody();if(!body){showToast('Generate roster first.','warn');return;}document.getElementById('email-preview').textContent=body;document.getElementById('email-modal').classList.remove('hidden');}
+function closeEmailModal(){document.getElementById('email-modal').classList.add('hidden');}
+async function sendEmail(){
+  const body=buildEmailBody(),es=state.emailSettings;
+  if(!es.accessToken){showToast('Set access token in Settings.','warn');closeEmailModal();return;}
+  const to=state.staff.map(s=>({emailAddress:{address:s.email}}));
+  const payload={message:{subject:`Facilities Roster — ${monthLabel(state.currentYear,state.currentMonth)}`,body:{contentType:'Text',content:body},toRecipients:to},saveToSentItems:true};
+  try{
+    const res=await fetch(`https://graph.microsoft.com/v1.0/users/${es.sender}/sendMail`,{method:'POST',headers:{'Authorization':`Bearer ${es.accessToken}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(res.status===202||res.ok) showToast('Email sent!','green');
+    else{const e=await res.json();showToast('Email error: '+(e.error&&e.error.message||res.status),'red');}
+  }catch(e){showToast('Email failed: '+e.message,'red');}
+  closeEmailModal();
+}
+
+// ═══════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════
+function exportData(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`wesleymc_roster_${new Date().toISOString().slice(0,10)}.json`;a.click();
+  showToast('Backup downloaded!','green');
+}
+function importData(){
+  const f=document.getElementById('import-file').files[0];
+  if(!f){showToast('Select a file first.','warn');return;}
+  const r=new FileReader();
+  r.onload=e=>{try{Object.assign(state,JSON.parse(e.target.result));saveState();renderRosterMonth();renderDataInfo();showToast('Data imported!','green');}catch(err){showToast('Invalid file.','red');}};
+  r.readAsText(f);
+}
+function clearAllData(){
+  if(!confirm('Clear ALL data? This cannot be undone.')) return;
+  state.weekSetup={};state.roster={};saveState();renderRosterMonth();renderDataInfo();showToast('Data cleared.','warn');
+}
+function renderDataInfo(){
+  const raw=localStorage.getItem(STORAGE_KEY)||'';
+  const kb=(new Blob([raw]).size/1024).toFixed(1);
+  document.getElementById('storage-info').innerHTML=`Storage used: <strong>${kb} KB</strong><br>Months with roster: <strong>${Object.keys(state.roster).length}</strong><br>Weeks configured: <strong>${Object.keys(state.weekSetup).length}</strong>`;
+}
+
+// ═══════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════
+function showToast(msg,type='green'){
+  const colors={green:'#2d5a3d',warn:'#8a5a00',red:'#8b1a1a',blue:'#1a3a7a'};
+  const el=document.createElement('div');el.className='toast-item';
+  el.style.background=colors[type]||colors.green;el.textContent=msg;
+  document.getElementById('toast').appendChild(el);
+  setTimeout(()=>el.remove(),3500);
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════
+// INIT — use DOMContentLoaded so OneDrive/SharePoint
+// doesn't block inline onclick handlers
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', function() {
+  loadState();
+  renderMonthLabels();
+
+  // Login tab switching
+  document.getElementById('tab-admin').addEventListener('click', function() { setLoginMode('admin'); });
+  document.getElementById('tab-staff').addEventListener('click', function() { setLoginMode('staff'); });
+
+  // Sign In button
+  document.getElementById('login-btn').addEventListener('click', function() { doLogin(); });
+
+  // Enter key on password fields
+  document.getElementById('admin-pw').addEventListener('keydown', function(e) { if(e.key==='Enter') doLogin(); });
+  document.getElementById('staff-pin').addEventListener('keydown', function(e) { if(e.key==='Enter') doLogin(); });
+});
+</script>
+</body>
+</html>
